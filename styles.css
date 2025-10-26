@@ -145,10 +145,15 @@ h1 {
 }
 
 #noteText {
-    font-size: 1.2rem;
-    line-height: 1.8;
+    font-family: 'Ma Shan Zheng', 'Zhi Mang Xing', 'Long Cang', 'Kalam', 'Caveat', 'Dancing Script', cursive, 'PingFang SC', 'Microsoft YaHei', Arial;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.9;
     text-align: center;
     margin-bottom: 20px;
+    color: #2c3e50;
+    text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.1);
+    letter-spacing: 0.3px;
 }
 
 .note-actions {
@@ -285,9 +290,58 @@ footer {
     .notes-container {
         grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
     }
-}
     
     .category span {
         font-size: 1rem;
     }
+}
+
+
+/* 盒子容器与开盒动画 */
+.mood-box {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto 24px;
+  padding-top: 44px;
+  perspective: 800px;
+}
+
+.box-lid {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) rotateX(0deg);
+  transform-origin: center bottom;
+  width: calc(100% - 40px);
+  height: 40px;
+  background: #f7f7f7;
+  border: 2px solid #ddd;
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 6px 10px rgba(0,0,0,0.08);
+  transition: transform 480ms ease;
+}
+
+.box-body {
+  border: 2px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  background: #fff;
+  box-shadow: 0 12px 20px rgba(0,0,0,0.06);
+  padding: 18px;
+}
+
+.mood-box.box-open .box-lid {
+  transform: translateX(-50%) rotateX(70deg);
+}
+
+/* 纸条容器出现动画 */
+#notesContainer {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+#notesContainer.notes-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
