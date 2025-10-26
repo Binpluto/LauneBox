@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情绪盒子 - 选择一个最适合当下心情的小纸条</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>情绪盒子</h1>
+            <p class="subtitle">选择一个最适合当下心情的小纸条打开看看</p>
+        </header>
+        
+        <div class="emotion-categories">
+            <div class="category" data-category="encouragement" style="background-color: #FFD700;">
+                <i class="fas fa-star"></i>
+                <span>鼓励</span>
+            </div>
+            <div class="category" data-category="sad" style="background-color: #87CEFA;">
+                <i class="fas fa-cloud-rain"></i>
+                <span>难过</span>
+            </div>
+            <div class="category" data-category="anxiety" style="background-color: #9370DB;">
+                <i class="fas fa-bolt"></i>
+                <span>焦虑</span>
+            </div>
+            <div class="category" data-category="relax" style="background-color: #98FB98;">
+                <i class="fas fa-couch"></i>
+                <span>躺平</span>
+            </div>
+            <div class="category" data-category="happiness" style="background-color: #FF69B4;">
+                <i class="fas fa-heart"></i>
+                <span>幸福</span>
+            </div>
+            <div class="category" data-category="missing" style="background-color: #DDA0DD;">
+                <i class="fas fa-paper-plane"></i>
+                <span>想念</span>
+            </div>
+            <div class="category" data-category="wronged" style="background-color: #F08080;">
+                <i class="fas fa-sad-tear"></i>
+                <span>委屈</span>
+            </div>
+            <div class="category" data-category="happy" style="background-color: #FFA500;">
+                <i class="fas fa-laugh-beam"></i>
+                <span>开心</span>
+            </div>
+            <div class="category" data-category="angry" style="background-color: #FF6347;">
+                <i class="fas fa-fire"></i>
+                <span>生气</span>
+            </div>
+        </div>
+        
+        <div class="notes-container" id="notesContainer">
+            <!-- 纸条将通过JavaScript动态生成 -->
+        </div>
+        
+        <div class="note-modal" id="noteModal">
+            <div class="note-content">
+                <div class="close-btn" id="closeModal">&times;</div>
+                <p id="noteText"></p>
+                <div class="note-actions">
+                    <button id="downloadBtn" class="action-btn"><i class="fas fa-download"></i> 下载为图片</button>
+                    <button id="emailBtn" class="action-btn"><i class="fas fa-envelope"></i> 发送到邮箱</button>
+                </div>
+                <div id="emailForm" class="email-form">
+                    <input type="email" id="emailInput" placeholder="请输入您的邮箱地址" required>
+                    <button id="sendEmailBtn">发送</button>
+                    <button id="cancelEmailBtn">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>情绪盒子 &copy; 2023 - 选择一个最适合当下心情的小纸条</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
